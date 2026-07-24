@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>AI Handwriting Recognition</title>
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="{{ url_for('static', filename='favicon.svg') }}"
+    />
+
+    <!-- CSS -->
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- ================= HEADER ================= -->
+
+    <header class="navbar">
+      <div class="logo">
+        <i class="fa-solid fa-brain"></i>
+
+        <div>
+          <h2>AI Handwriting Recognition</h2>
+
+          <span>Developed by <strong>Soyel Mondal</strong></span>
+        </div>
+      </div>
+
+      <button id="themeToggle" class="theme-btn">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+    </header>
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="container">
+      <!-- ========= LEFT ========= -->
+
+      <section class="card draw-card">
+        <div class="card-title">
+          <i class="fa-solid fa-pen"></i>
+
+          <h2>Draw Character</h2>
+        </div>
+
+        <p class="subtitle">
+          Draw a single handwritten character inside the board.
+        </p>
+
+        <div class="canvas-container">
+          <canvas id="canvas" width="400" height="400"></canvas>
+        </div>
+
+        <div class="button-group">
+          <button id="predictBtn" class="primary-btn">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+            Predict
+          </button>
+
+          <button id="clearBtn" class="secondary-btn">
+            <i class="fa-solid fa-trash"></i>
+
+            Clear
+          </button>
+        </div>
+      </section>
+
+      <!-- ========= CENTER ========= -->
+
+      <section class="card prediction-card">
+        <div class="card-title">
+          <i class="fa-solid fa-robot"></i>
+
+          <h2>Prediction</h2>
+        </div>
+
+        <div class="prediction-circle">
+          <span id="predictionText">-</span>
+        </div>
+
+        <button
+          id="copyPredictionBtn"
+          class="copy-prediction-btn"
+          type="button"
+          aria-label="Copy predicted character"
+          title="Copy predicted character"
+          disabled
+        >
+          <i class="fa-regular fa-copy" aria-hidden="true"></i>
+          <span>Copy character</span>
+        </button>
+
+        <div class="prediction-info">
+          <div class="info-row">
+            <span>Confidence</span>
+
+            <strong id="confidenceText">-</strong>
+          </div>
+
+          <div class="info-row">
+            <span>Processing</span>
+
+            <strong id="processingTime">-- ms</strong>
+          </div>
+
+          <div class="info-row">
+            <span>Model</span>
+
+            <strong>TensorFlow CNN</strong>
+          </div>
+        </div>
+
+        <!-- Loading -->
+
+        <div id="loading" class="loading hidden">
+          <div class="loader"></div>
+
+          <p>Analyzing handwriting...</p>
+        </div>
+
+        <!-- Preview -->
+
+        <div class="preview-box">
+          <h3>Model Input (28×28)</h3>
+
+          <p class="preview-description">
+            The exact normalized image sent to the model.
+          </p>
+
+          <img id="previewImage" width="28" height="28" alt="28 by 28 model input" />
+        </div>
+      </section>
+
+      <!-- ========= RIGHT ========= -->
+
+      <section class="card sidebar">
+        <div class="card-title">
+          <i class="fa-solid fa-chart-simple"></i>
+
+          <h2>Top Predictions</h2>
+        </div>
+
+        <div id="confidenceList">
+          <!-- Generated from JS -->
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+      <div>
+        <strong>Dataset</strong>
+
+        <span>EMNIST ByClass</span>
+      </div>
+
+      <div>
+        <strong>Framework</strong>
+
+        <span>TensorFlow</span>
+      </div>
+
+      <div>
+        <strong>Backend</strong>
+
+        <span>Flask</span>
+      </div>
+
+      <div>
+        <strong>© 2026</strong>
+
+        <span>Soyel Mondal</span>
+      </div>
+    </footer>
+
+    <!-- Toast -->
+
+    <div id="toast" class="toast"></div>
+
+    <!-- JavaScript -->
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  </body>
+</html>

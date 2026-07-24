@@ -1,0 +1,2146 @@
+/*=========================================================
+  AI HANDWRITING RECOGNITION
+  Modern Glassmorphism UI
+  Step 2.1
+=========================================================*/
+
+/*=============================
+    GOOGLE FONT
+==============================*/
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+
+/*=============================
+    CSS VARIABLES
+==============================*/
+
+:root{
+
+    --primary:#3b82f6;
+    --primary-dark:#2563eb;
+
+    --purple:#8b5cf6;
+    --success:#22c55e;
+    --danger:#ef4444;
+
+    --bg:#0f172a;
+    --bg2:#111827;
+
+    --card:rgba(255,255,255,.08);
+
+    --border:rgba(255,255,255,.12);
+
+    --text:#f8fafc;
+    --text2:#cbd5e1;
+
+    --shadow:0 15px 40px rgba(0,0,0,.30);
+
+    --radius:22px;
+
+}
+
+
+/*=============================
+    LIGHT THEME
+==============================*/
+
+body.light{
+
+    --bg:#eef2ff;
+
+    --bg2:#f8fafc;
+
+    --card:rgba(255,255,255,.92);
+
+    --border:#dbe4f3;
+
+    --text:#111827;
+
+    --text2:#4b5563;
+
+    --shadow:0 15px 40px rgba(0,0,0,.10);
+
+}
+
+
+/*=============================
+    RESET
+==============================*/
+
+*{
+
+    margin:0;
+
+    padding:0;
+
+    box-sizing:border-box;
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:
+
+        radial-gradient(circle at top right,#2563eb33,transparent 30%),
+
+        radial-gradient(circle at bottom left,#8b5cf633,transparent 35%),
+
+        linear-gradient(135deg,var(--bg),var(--bg2));
+
+    color:var(--text);
+
+    min-height:100vh;
+
+    transition:.35s;
+
+    overflow-x:hidden;
+
+}
+
+
+/*=============================
+    BACKGROUND
+==============================*/
+
+body::before{
+
+    content:"";
+
+    position:fixed;
+
+    width:500px;
+
+    height:500px;
+
+    border-radius:50%;
+
+    background:#2563eb22;
+
+    filter:blur(150px);
+
+    top:-120px;
+
+    right:-120px;
+
+    z-index:-2;
+
+}
+
+body::after{
+
+    content:"";
+
+    position:fixed;
+
+    width:420px;
+
+    height:420px;
+
+    border-radius:50%;
+
+    background:#8b5cf622;
+
+    filter:blur(150px);
+
+    left:-100px;
+
+    bottom:-100px;
+
+    z-index:-2;
+
+}
+
+
+/*=============================
+    NAVBAR
+==============================*/
+
+.navbar{
+
+    width:100%;
+
+    padding:22px 7%;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    position:sticky;
+
+    top:0;
+
+    z-index:999;
+
+    backdrop-filter:blur(18px);
+
+    background:rgba(255,255,255,.05);
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+}
+
+body.light .navbar{
+
+    background:rgba(255,255,255,.75);
+
+}
+
+
+/*=============================
+    LOGO
+==============================*/
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+}
+
+.logo i{
+
+    width:58px;
+
+    height:58px;
+
+    border-radius:16px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:24px;
+
+    color:white;
+
+    background:linear-gradient(
+
+        135deg,
+
+        var(--primary),
+
+        var(--purple)
+
+    );
+
+    box-shadow:
+
+        0 10px 25px rgba(37,99,235,.35);
+
+}
+
+.logo h2{
+
+    font-size:24px;
+
+    font-weight:700;
+
+    color:var(--text);
+
+}
+
+.logo span{
+
+    display:block;
+
+    margin-top:4px;
+
+    color:var(--text2);
+
+    font-size:13px;
+
+}
+
+
+/*=============================
+    THEME BUTTON
+==============================*/
+
+.theme-btn{
+
+    width:52px;
+
+    height:52px;
+
+    border:none;
+
+    border-radius:50%;
+
+    cursor:pointer;
+
+    background:var(--card);
+
+    color:var(--text);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid var(--border);
+
+    transition:.30s;
+
+}
+
+.theme-btn i{
+
+    font-size:18px;
+
+}
+
+.theme-btn:hover{
+
+    transform:rotate(20deg) scale(1.08);
+
+    background:var(--primary);
+
+    color:white;
+
+}
+
+
+/*=============================
+    MAIN CONTAINER
+==============================*/
+
+.container{
+
+    width:min(1500px,92%);
+
+    margin:28px auto;
+
+    display:grid;
+
+    grid-template-columns:
+
+        1.35fr
+
+        1fr
+
+        .9fr;
+
+    gap:20px;
+
+}
+
+
+/*=============================
+    GLASS CARD
+==============================*/
+
+.card{
+
+    background:var(--card);
+
+    backdrop-filter:blur(22px);
+
+    border:1px solid var(--border);
+
+    border-radius:var(--radius);
+
+    padding:22px;
+
+    box-shadow:var(--shadow);
+
+    transition:.35s;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.card::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        linear-gradient(
+
+            135deg,
+
+            rgba(255,255,255,.10),
+
+            transparent 40%
+
+        );
+
+    pointer-events:none;
+
+}
+
+.card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+
+/*=============================
+    CARD TITLE
+==============================*/
+
+.card-title{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    margin-bottom:8px;
+
+}
+
+.card-title i{
+
+    color:var(--primary);
+
+    font-size:22px;
+
+}
+
+.card-title h2{
+
+    font-size:21px;
+
+}
+
+.subtitle{
+
+    color:var(--text2);
+
+    line-height:1.7;
+
+    margin-bottom:18px;
+
+}
+
+
+/*=============================
+    SMALL FADE ANIMATION
+==============================*/
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(25px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+.card{
+
+    animation:fadeUp .8s ease;
+
+}
+
+
+
+
+
+
+
+
+
+
+/*=========================================================
+  STEP 2.2
+  DRAWING BOARD
+  BUTTONS
+=========================================================*/
+
+
+/*=============================
+    DRAW CARD
+==============================*/
+
+.draw-card{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+
+/*=============================
+    CANVAS CONTAINER
+==============================*/
+
+.canvas-container{
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    margin:16px 0;
+
+}
+
+
+/*=============================
+    DRAWING CANVAS
+==============================*/
+
+#canvas{
+
+    width:100%;
+
+    max-width:390px;
+
+    aspect-ratio:1;
+
+    background:white;
+
+    border-radius:22px;
+
+    cursor:crosshair;
+
+    border:4px solid rgba(255,255,255,.12);
+
+    transition:.35s;
+
+    box-shadow:
+
+        inset 0 0 30px rgba(0,0,0,.05),
+
+        0 20px 45px rgba(0,0,0,.25);
+
+}
+
+
+/* Hover */
+
+#canvas:hover{
+
+    transform:scale(1.015);
+
+    border-color:var(--primary);
+
+    box-shadow:
+
+        inset 0 0 30px rgba(0,0,0,.05),
+
+        0 20px 55px rgba(37,99,235,.35);
+
+}
+
+
+/* Active */
+
+#canvas:active{
+
+    transform:scale(.995);
+
+}
+
+
+/*=============================
+    OPTIONAL GRID
+==============================*/
+
+.canvas-container{
+
+    position:relative;
+
+}
+
+.canvas-container::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:92%;
+
+    max-width:390px;
+
+    aspect-ratio:1;
+
+    border-radius:22px;
+
+    background:
+
+        linear-gradient(
+
+            rgba(0,0,0,.03) 1px,
+
+            transparent 1px
+
+        ),
+
+        linear-gradient(
+
+            90deg,
+
+            rgba(0,0,0,.03) 1px,
+
+            transparent 1px
+
+        );
+
+    background-size:25px 25px;
+
+    pointer-events:none;
+
+}
+
+
+/*=============================
+    BUTTON GROUP
+==============================*/
+
+.button-group{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:12px;
+
+    flex-wrap:wrap;
+
+    margin-top:8px;
+
+}
+
+
+/*=============================
+    BUTTON
+==============================*/
+
+.button-group button{
+
+    min-width:145px;
+
+    height:50px;
+
+    border:none;
+
+    outline:none;
+
+    cursor:pointer;
+
+    border-radius:18px;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:10px;
+
+    transition:.3s;
+
+}
+
+
+/*=============================
+    PREDICT BUTTON
+==============================*/
+
+.primary-btn{
+
+    color:white;
+
+    background:
+
+        linear-gradient(
+
+            135deg,
+
+            var(--primary),
+
+            var(--purple)
+
+        );
+
+    box-shadow:
+
+        0 12px 30px rgba(59,130,246,.35);
+
+}
+
+.primary-btn:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+
+        0 20px 45px rgba(59,130,246,.45);
+
+}
+
+.primary-btn:active{
+
+    transform:scale(.97);
+
+}
+
+
+/*=============================
+    CLEAR BUTTON
+==============================*/
+
+.secondary-btn{
+
+    background:var(--card);
+
+    color:var(--text);
+
+    border:1px solid var(--border);
+
+}
+
+.secondary-btn:hover{
+
+    background:var(--danger);
+
+    color:white;
+
+    transform:translateY(-4px);
+
+}
+
+.secondary-btn:active{
+
+    transform:scale(.97);
+
+}
+
+
+/*=============================
+    ICON ANIMATION
+==============================*/
+
+.button-group button i{
+
+    transition:.3s;
+
+}
+
+.button-group button:hover i{
+
+    transform:rotate(-15deg);
+
+}
+
+
+/*=============================
+    RIPPLE EFFECT
+==============================*/
+
+.button-group button{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.button-group button::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:0;
+
+    height:0;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.25);
+
+    transform:translate(-50%,-50%);
+
+    left:50%;
+
+    top:50%;
+
+    transition:.55s;
+
+}
+
+.button-group button:active::after{
+
+    width:350px;
+
+    height:350px;
+
+}
+
+
+/*=============================
+    DRAWING TIP
+==============================*/
+
+.draw-card::after{
+
+    content:"Tip: Draw one character in the center.";
+
+    display:block;
+
+    text-align:center;
+
+    margin-top:18px;
+
+    font-size:14px;
+
+    color:var(--text2);
+
+}
+
+
+/*=============================
+    CARD GLOW
+==============================*/
+
+.draw-card:hover{
+
+    box-shadow:
+
+        0 20px 60px rgba(37,99,235,.18);
+
+}
+
+
+/*=============================
+    FADE ANIMATION
+==============================*/
+
+@keyframes slideLeft{
+
+    from{
+
+        opacity:0;
+
+        transform:translateX(-30px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateX(0);
+
+    }
+
+}
+
+.draw-card{
+
+    animation:slideLeft .8s ease;
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*=========================================================
+  STEP 2.3A
+  PREDICTION PANEL
+=========================================================*/
+
+
+/*=============================
+    PREDICTION CARD
+==============================*/
+
+.prediction-card{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+}
+
+
+/*=============================
+    PREDICTION CIRCLE
+==============================*/
+
+.prediction-circle{
+
+    width:120px;
+
+    height:120px;
+
+    margin:14px auto;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:
+
+        radial-gradient(circle at top,
+        #60a5fa,
+        var(--primary));
+
+    box-shadow:
+
+        0 0 35px rgba(59,130,246,.45),
+
+        inset 0 8px 20px rgba(255,255,255,.25);
+
+    animation:floating 5s ease-in-out infinite;
+
+}
+
+#predictionText{
+
+    font-size:64px;
+
+    font-weight:700;
+
+    color:white;
+
+    user-select:none;
+
+}
+
+.copy-prediction-btn{
+
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin:-4px auto 10px;
+    padding:7px 12px;
+    border:1px solid var(--border);
+    border-radius:999px;
+    background:rgba(255,255,255,.08);
+    color:var(--text);
+    font:inherit;
+    font-size:13px;
+    cursor:pointer;
+    transition:.25s;
+
+}
+
+.copy-prediction-btn:hover:not(:disabled){
+
+    background:var(--primary);
+    border-color:var(--primary);
+    color:white;
+    transform:translateY(-2px);
+
+}
+
+.copy-prediction-btn:disabled{
+
+    cursor:not-allowed;
+    opacity:.5;
+
+}
+
+.copy-prediction-btn:focus-visible{
+
+    outline:3px solid rgba(96,165,250,.65);
+    outline-offset:3px;
+
+}
+
+
+/*=============================
+    FLOATING ANIMATION
+==============================*/
+
+@keyframes floating{
+
+    0%{
+
+        transform:translateY(0px);
+
+    }
+
+    50%{
+
+        transform:translateY(-8px);
+
+    }
+
+    100%{
+
+        transform:translateY(0px);
+
+    }
+
+}
+
+
+/*=============================
+    PREDICTION INFO
+==============================*/
+
+.prediction-info{
+
+    width:100%;
+
+    margin-top:6px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+}
+
+
+.info-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:10px 14px;
+
+    border-radius:14px;
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid var(--border);
+
+    transition:.3s;
+
+}
+
+.info-row:hover{
+
+    transform:translateX(5px);
+
+    background:rgba(59,130,246,.08);
+
+}
+
+.info-row span{
+
+    color:var(--text2);
+
+    font-size:14px;
+
+}
+
+.info-row strong{
+
+    font-size:15px;
+
+    color:var(--text);
+
+}
+
+
+/*=============================
+    LOADING
+==============================*/
+
+.loading{
+
+    margin-top:20px;
+
+    width:100%;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+.hidden{
+
+    display:none !important;
+
+}
+
+
+/*=============================
+    SPINNER
+==============================*/
+
+.loader{
+
+    width:48px;
+
+    height:48px;
+
+    border-radius:50%;
+
+    border:6px solid rgba(255,255,255,.12);
+
+    border-top:6px solid var(--primary);
+
+    animation:spin .8s linear infinite;
+
+}
+
+@keyframes spin{
+
+    from{
+
+        transform:rotate(0deg);
+
+    }
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+.loading p{
+
+    color:var(--text2);
+
+    font-size:15px;
+
+}
+
+
+/*=============================
+    PREVIEW BOX
+==============================*/
+
+/*=============================
+    PROCESSED IMAGE CARD
+==============================*/
+
+.preview-box{
+
+    width:100%;
+
+    margin-top:16px;
+
+    padding:16px;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,.04);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    transition:.35s;
+
+}
+
+.preview-box:hover{
+
+    border-color:var(--primary);
+
+    box-shadow:
+
+        0 0 30px rgba(59,130,246,.18);
+
+}
+
+.preview-box h3{
+
+    font-size:18px;
+
+    font-weight:600;
+
+    margin-bottom:12px;
+
+}
+
+.preview-description{
+
+    margin-top:-6px;
+    margin-bottom:12px;
+    color:var(--text2);
+    font-size:13px;
+    text-align:center;
+
+}
+
+
+/*=============================
+    PREVIEW IMAGE
+==============================*/
+
+/*=============================
+    PREVIEW IMAGE
+==============================*/
+
+#previewImage{
+
+    width:96px;
+
+    height:96px;
+
+    object-fit:contain;
+
+    image-rendering:pixelated;
+
+    background:#000000;
+
+    border-radius:14px;
+
+    border:3px solid rgba(255,255,255,.12);
+
+    padding:6px;
+
+    transition:.35s;
+
+}
+
+#previewImage:hover{
+
+    transform:scale(1.05);
+
+    border-color:#60a5fa;
+
+    box-shadow:
+
+        0 0 20px rgba(59,130,246,.45);
+
+}
+
+
+/*=============================
+    PREDICTION POP
+==============================*/
+
+@keyframes predictionPop{
+
+    0%{
+
+        transform:scale(.5);
+
+        opacity:0;
+
+    }
+
+    70%{
+
+        transform:scale(1.1);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+}
+
+.animatePrediction{
+
+    animation:predictionPop .45s ease;
+
+}
+
+
+/*=============================
+    GLOW EFFECT
+==============================*/
+
+.prediction-card:hover .prediction-circle{
+
+    box-shadow:
+
+        0 0 55px rgba(59,130,246,.6),
+
+        inset 0 10px 25px rgba(255,255,255,.3);
+
+}
+
+
+/*=============================
+    LIGHT MODE
+==============================*/
+
+body.light .info-row{
+
+    background:#ffffff;
+
+}
+
+body.light .preview-box{
+
+    background:#ffffff;
+
+}
+
+body.light .loader{
+
+    border:6px solid #dbeafe;
+
+    border-top:6px solid var(--primary);
+
+}
+
+
+
+.preview-placeholder{
+
+    width:140px;
+
+    height:140px;
+
+    border-radius:18px;
+
+    background:#101827;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:#64748b;
+
+    font-size:50px;
+
+    border:3px solid rgba(255,255,255,.12);
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*=========================================================
+  STEP 2.3B
+  TOP PREDICTIONS SIDEBAR
+=========================================================*/
+
+
+/*=============================
+    SIDEBAR
+==============================*/
+
+.sidebar{
+
+    display:flex;
+
+    flex-direction:column;
+
+    min-height:720px;
+
+}
+
+
+/*=============================
+    CONFIDENCE LIST
+==============================*/
+
+#confidenceList{
+
+    margin-top:20px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+
+/*=============================
+    PREDICTION ITEM
+==============================*/
+
+.prediction-item{
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid var(--border);
+
+    border-radius:18px;
+
+    padding:16px;
+
+    transition:.35s;
+
+}
+
+.prediction-item:hover{
+
+    transform:translateX(6px);
+
+    background:rgba(59,130,246,.08);
+
+}
+
+
+/*=============================
+    HEADER
+==============================*/
+
+.prediction-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:12px;
+
+}
+
+.prediction-left{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+.rank{
+
+    width:34px;
+
+    height:34px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:14px;
+
+    font-weight:700;
+
+    color:white;
+
+}
+
+
+/*=============================
+    RANK COLORS
+==============================*/
+
+.gold{
+
+    background:linear-gradient(135deg,#fbbf24,#f59e0b);
+
+}
+
+.silver{
+
+    background:linear-gradient(135deg,#cbd5e1,#94a3b8);
+
+}
+
+.bronze{
+
+    background:linear-gradient(135deg,#fb923c,#ea580c);
+
+}
+
+.default-rank{
+
+    background:var(--primary);
+
+}
+
+
+/*=============================
+    CHARACTER
+==============================*/
+
+.prediction-char{
+
+    font-size:24px;
+
+    font-weight:700;
+
+    color:var(--text);
+
+}
+
+.prediction-percent{
+
+    font-size:15px;
+
+    color:var(--text2);
+
+    font-weight:600;
+
+}
+
+
+/*=============================
+    PROGRESS BAR
+==============================*/
+
+.progress{
+
+    width:100%;
+
+    height:12px;
+
+    border-radius:999px;
+
+    background:rgba(255,255,255,.08);
+
+    overflow:hidden;
+
+}
+
+
+/*=============================
+    FILL
+==============================*/
+
+.progress-fill{
+
+    width:0%;
+
+    height:100%;
+
+    border-radius:999px;
+
+    background:linear-gradient(
+
+        90deg,
+
+        var(--primary),
+
+        var(--purple)
+
+    );
+
+    transition:width .8s ease;
+
+}
+
+
+/*=============================
+    FIRST ITEM
+==============================*/
+
+.prediction-item:first-child{
+
+    border:2px solid rgba(59,130,246,.35);
+
+    box-shadow:
+
+        0 0 25px rgba(59,130,246,.18);
+
+}
+
+
+/*=============================
+    EMPTY STATE
+==============================*/
+
+.empty-sidebar{
+
+    height:100%;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    color:var(--text2);
+
+    gap:18px;
+
+    padding:60px 20px;
+
+}
+
+.empty-sidebar i{
+
+    font-size:60px;
+
+    color:var(--primary);
+
+}
+
+
+/*=============================
+    SCROLL
+==============================*/
+
+#confidenceList{
+
+    overflow-y:auto;
+
+    max-height:620px;
+
+    padding-right:6px;
+
+}
+
+
+/*=============================
+    SCROLLBAR
+==============================*/
+
+#confidenceList::-webkit-scrollbar{
+
+    width:7px;
+
+}
+
+#confidenceList::-webkit-scrollbar-thumb{
+
+    background:var(--primary);
+
+    border-radius:10px;
+
+}
+
+#confidenceList::-webkit-scrollbar-track{
+
+    background:transparent;
+
+}
+
+
+/*=============================
+    LIGHT MODE
+==============================*/
+
+body.light .prediction-item{
+
+    background:white;
+
+}
+
+body.light .progress{
+
+    background:#e5e7eb;
+
+}
+
+
+/*=============================
+    SIDEBAR ANIMATION
+==============================*/
+
+@keyframes sidebarFade{
+
+    from{
+
+        opacity:0;
+
+        transform:translateX(25px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateX(0);
+
+    }
+
+}
+
+.sidebar{
+
+    animation:sidebarFade .8s ease;
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*=========================================================
+  STEP 2.4
+  FOOTER
+  TOAST
+  RESPONSIVE
+=========================================================*/
+
+
+/*=============================
+    FOOTER
+==============================*/
+
+footer{
+
+    width:min(1500px,92%);
+
+    margin:50px auto 30px;
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:20px;
+
+}
+
+footer div{
+
+    background:var(--card);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid var(--border);
+
+    border-radius:18px;
+
+    padding:20px;
+
+    text-align:center;
+
+    transition:.3s;
+
+}
+
+footer div:hover{
+
+    transform:translateY(-6px);
+
+    border-color:var(--primary);
+
+}
+
+footer strong{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    color:var(--primary);
+
+    font-size:16px;
+
+}
+
+footer span{
+
+    color:var(--text2);
+
+    font-size:14px;
+
+}
+
+
+/*=============================
+    TOAST
+==============================*/
+
+.toast{
+
+    position:fixed;
+
+    right:30px;
+
+    top:90px;
+
+    min-width:280px;
+
+    padding:16px 22px;
+
+    border-radius:16px;
+
+    background:rgba(17,24,39,.95);
+
+    color:white;
+
+    font-weight:600;
+
+    border-left:5px solid var(--success);
+
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+
+    transform:translateX(400px);
+
+    opacity:0;
+
+    transition:.35s ease;
+
+    z-index:9999;
+
+}
+
+.toast.show{
+
+    transform:translateX(0);
+
+    opacity:1;
+
+}
+
+body.light .toast{
+
+    background:white;
+
+    color:#111827;
+
+}
+
+
+/*=============================
+    SELECTION
+==============================*/
+
+::selection{
+
+    background:var(--primary);
+
+    color:white;
+
+}
+
+
+/*=============================
+    SCROLLBAR
+==============================*/
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:transparent;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:linear-gradient(
+
+        var(--primary),
+
+        var(--purple)
+
+    );
+
+    border-radius:20px;
+
+}
+
+
+/*=============================
+    TABLET
+==============================*/
+
+@media(max-width:1200px){
+
+.container{
+
+    grid-template-columns:1fr 1fr;
+
+}
+
+.sidebar{
+
+    grid-column:span 2;
+
+    min-height:auto;
+
+}
+
+footer{
+
+    grid-template-columns:repeat(2,1fr);
+
+}
+
+}
+
+
+/*=============================
+    MOBILE
+==============================*/
+
+@media(max-width:768px){
+
+.navbar{
+
+    padding:18px;
+
+}
+
+.logo h2{
+
+    font-size:18px;
+
+}
+
+.logo span{
+
+    font-size:11px;
+
+}
+
+.logo i{
+
+    width:50px;
+
+    height:50px;
+
+    font-size:20px;
+
+}
+
+.container{
+
+    grid-template-columns:1fr;
+
+}
+
+.sidebar{
+
+    grid-column:auto;
+
+}
+
+.prediction-circle{
+
+    width:120px;
+
+    height:120px;
+
+}
+
+#predictionText{
+
+    font-size:56px;
+
+}
+
+.button-group{
+
+    flex-direction:column;
+
+}
+
+.button-group button{
+
+    width:100%;
+
+}
+
+footer{
+
+    grid-template-columns:1fr;
+
+}
+
+.toast{
+
+    right:15px;
+
+    left:15px;
+
+    min-width:auto;
+
+}
+
+}
+
+
+/*=============================
+    SMALL MOBILE
+==============================*/
+
+@media(max-width:480px){
+
+.card{
+
+    padding:20px;
+
+}
+
+#canvas{
+
+    max-width:320px;
+
+}
+
+.card-title h2{
+
+    font-size:20px;
+
+}
+
+.subtitle{
+
+    font-size:14px;
+
+}
+
+.prediction-char{
+
+    font-size:20px;
+
+}
+
+}
+
+
+/*=============================
+    UTILITIES
+==============================*/
+
+.fade-in{
+
+    animation:fadeIn .5s ease;
+
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+
+.scale-in{
+
+    animation:scaleIn .35s ease;
+
+}
+
+@keyframes scaleIn{
+
+    from{
+
+        transform:scale(.8);
+
+        opacity:0;
+
+    }
+
+    to{
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+}
+
+.glow{
+
+    box-shadow:
+
+        0 0 25px rgba(59,130,246,.35);
+
+}
